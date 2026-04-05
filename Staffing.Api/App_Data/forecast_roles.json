@@ -1,0 +1,33 @@
+{
+  "roles": {
+    "staff": [
+      "need_nov_actual_need_count",
+      "staff_list_with_temp",
+      "staff_list_may_with_temp",
+      "task_perm_contingent",
+      "staffing_01052025_staff"
+    ],
+    "headcount": [
+      "need_nov_actual_headcount",
+      "headcount_list_with_io",
+      "headcount_list"
+    ],
+    "hire": [
+      "hire_plan_sep30_total",
+      "hire_plan_sep",
+      "hire_plan_sep30_free_hire",
+      "hire_plan_sep30_students_practice",
+      "hire_plan_sep30_training_groups"
+    ],
+    "outflow": [
+      "expected_outflow_sep30"
+    ],
+    "replenishment": [
+      "expected_replenish_july_perm",
+      "expected_replenish_july_temp",
+      "expected_replenish_dec31_perm",
+      "expected_replenish_dec31_temp",
+      "expected_replenishment_sep30"
+    ]
+  }
+}

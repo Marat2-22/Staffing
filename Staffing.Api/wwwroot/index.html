@@ -1,0 +1,405 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>Система анализа персонала</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --border: #dbe3ee;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #1d4ed8;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .shell {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+            .page-header h1 {
+                margin: 0;
+                font-size: 30px;
+            }
+
+            .page-header p {
+                margin: 6px 0 0;
+                color: var(--muted);
+            }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn, .btn-link {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .btn:hover, .btn-link:hover {
+                border-color: #b7c4d6;
+                background: #f8fafc;
+            }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        select, input[type="number"] {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: white;
+            min-width: 170px;
+        }
+
+        #importSelect {
+            min-width: 460px;
+            max-width: 100%;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .meta-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: #fff;
+        }
+
+        .meta-label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .meta-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+        }
+
+        .kpi {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            background: #fff;
+        }
+
+        .kpi-title {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 1150px) {
+            .split {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-title {
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        .section-subtitle {
+            margin: 0 0 14px;
+            color: var(--muted);
+        }
+
+        .table-wrap {
+            overflow: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: top;
+        }
+
+        th {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .small {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .bar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bar-item {
+            display: grid;
+            grid-template-columns: 220px 1fr 75px;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .bar-label {
+            font-size: 14px;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #22c55e 100%);
+        }
+
+        .forecast-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: end;
+            margin-bottom: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 150px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .chart-host {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: white;
+            min-height: 360px;
+        }
+
+        .empty {
+            padding: 18px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+        }
+
+        .note {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="page-header">
+            <div>
+                <h1>Система анализа, прогнозирования и визуализации персонала</h1>
+                <p>ОАО РЖД · аналитический dashboard по импорту кадровых данных</p>
+            </div>
+
+            <div class="actions">
+                <a class="btn-link" href="/swagger" target="_blank">Swagger</a>
+                <button id="reloadBtn" class="btn">Обновить данные</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Выбор отчёта</h2>
+            <p class="section-subtitle">Выбери импорт, по которому нужно построить аналитику и прогноз.</p>
+
+            <div class="toolbar">
+                <label for="importSelect"><strong>Импорт:</strong></label>
+                <select id="importSelect"></select>
+            </div>
+
+            <div id="importMeta" class="meta-grid"></div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Текущее состояние персонала</h2>
+            <p class="section-subtitle">Ключевые показатели по выбранному импорту.</p>
+            <div id="kpiGrid" class="kpi-grid"></div>
+        </div>
+
+        <div class="split">
+            <div class="card">
+                <h2 class="section-title">Аналитика по подразделениям</h2>
+                <p class="section-subtitle">Таблица подразделений с численностью, потребностью, дефицитом и укомплектованностью.</p>
+                <div id="divisionsTableHost" class="table-wrap"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Проблемные подразделения</h2>
+                <p class="section-subtitle">Подразделения с минимальной укомплектованностью.</p>
+                <div id="staffingBars" class="bar-list"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Прогноз и сценарное планирование</h2>
+            <p class="section-subtitle">Изменяй сценарий найма, оттока и восполнения и смотри прогноз на выбранный горизонт.</p>
+
+            <div class="forecast-toolbar">
+                <div class="input-group">
+                    <label for="horizonInput">Горизонт, мес.</label>
+                    <input id="horizonInput" type="number" min="1" max="24" value="6" />
+                </div>
+
+                <div class="input-group">
+                    <label for="hirePercentInput">Найм, %</label>
+                    <input id="hirePercentInput" type="number" min="0" max="500" step="5" value="100" />
+                </div>
+
+                <div class="input-group">
+                    <label for="outflowPercentInput">Отток, %</label>
+                    <input id="outflowPercentInput" type="number" min="0" max="500" step="5" value="100" />
+                </div>
+
+                <div class="input-group">
+                    <label for="replenishmentPercentInput">Восполнение, %</label>
+                    <input id="replenishmentPercentInput" type="number" min="0" max="500" step="5" value="100" />
+                </div>
+
+                <button id="runForecastBtn" class="btn">Пересчитать прогноз</button>
+            </div>
+
+            <div id="forecastKpiGrid" class="kpi-grid"></div>
+            <div id="forecastNote" class="note"></div>
+        </div>
+
+        <div class="split">
+            <div class="card">
+                <h2 class="section-title">Динамика прогноза по месяцам</h2>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="swatch" style="background:#1d4ed8;"></span>
+                        <span>Потребность / штатная база</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="swatch" style="background:#16a34a;"></span>
+                        <span>Фактическая / прогнозная численность</span>
+                    </div>
+                </div>
+
+                <div id="forecastChartHost" class="chart-host"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Прогноз по месяцам</h2>
+                <p class="section-subtitle">Помесячная таблица ключевых прогнозных показателей.</p>
+                <div id="forecastTableHost" class="table-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
